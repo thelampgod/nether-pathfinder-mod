@@ -6,19 +6,18 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/setup-java@v3
+      - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
-      - uses: actions/checkout@v2.3.4
-      - run: git submodule update --init --recursive
+          java-version: '21'
+      - uses: actions/checkout@v4
       - run: ./gradlew.bat build
 
       - name: Rename built mod
-        run: move build\libs\nether-pathfinder-*.jar nether-pathfinder-${{ github.run_number }}.jar
+        run: Get-ChildItem build\libs\nether-pathfinder-*.jar -Exclude *-sources.jar | Move-Item -Destination nether-pathfinder-${{ github.run_number }}.jar
 
       - name: Upload the built artifact
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v4
         with:
           name: nether-pathfinder-${{ github.run_number }}
           path: nether-pathfinder-${{ github.run_number }}.jar
@@ -30,5 +29,5 @@ jobs:
           repo_token: "${{ secrets.GITHUB_TOKEN }}"
           prerelease: false
           automatic_release_tag: "latest"
-          title: "Latest Release - ${{ github.run_number }} (windows only)"
+          title: "Latest Release - ${{ github.run_number }}"
           files: nether-pathfinder-*.jar

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "netherpathfinder",
+  "version": "${version}",
+  "name": "Nether Pathfinder",
+  "description": "Pathfind through open nether terrain (using 1.12.2 nether generation).",
+  "authors": ["Babbaj", "leijurv"],
+  "contact": {
+    "sources": "https://github.com/babbaj/nether-pathfinder-mod"
+  },
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.babbaj.pathfinder.PathFinderMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
